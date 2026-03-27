@@ -1,0 +1,228 @@
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #f3efe6;
+  background:
+    radial-gradient(circle at top, rgba(255, 164, 76, 0.18), transparent 35%),
+    linear-gradient(180deg, #151927 0%, #0d1018 100%);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --panel-bg: rgba(12, 18, 28, 0.9);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --cell-size: min(7vw, 32px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+kbd {
+  font: inherit;
+}
+
+button {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #f7b267;
+  color: #171717;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.game-panel {
+  width: min(960px, 100%);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #f7b267;
+  font-size: 0.75rem;
+}
+
+.game-copy {
+  max-width: 24rem;
+  margin: 0;
+  color: rgba(243, 239, 230, 0.82);
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(240px, 280px);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.board-panel,
+.score-panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  padding: 1rem;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(10, var(--cell-size));
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 6px;
+  border-radius: 18px;
+}
+
+.board-cell,
+.preview-cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.board-cell {
+  width: var(--cell-size);
+}
+
+.preview-grid {
+  display: grid;
+  gap: 3px;
+}
+
+.preview-cell {
+  width: 24px;
+}
+
+.cell-empty {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cell-I {
+  background: #54d9ff;
+}
+
+.cell-O {
+  background: #ffd15c;
+}
+
+.cell-T {
+  background: #ff8b94;
+}
+
+.cell-S {
+  background: #83d483;
+}
+
+.cell-Z {
+  background: #ff6b6b;
+}
+
+.cell-J {
+  background: #6ea8ff;
+}
+
+.cell-L {
+  background: #ffad5a;
+}
+
+.score-panel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.stat-card {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-card strong {
+  font-size: 1.3rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: rgba(243, 239, 230, 0.72);
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 780px) {
+  .game-header,
+  .game-layout {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .game-header {
+    align-items: start;
+  }
+
+  .game-copy {
+    max-width: none;
+  }
+
+  :root {
+    --cell-size: min(8vw, 28px);
+  }
+}
